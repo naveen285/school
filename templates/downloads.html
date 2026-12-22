@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1>Downloads</h1>
+        <p class="lead">Download syllabus, forms, and documents</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="card p-4 h-100 text-center">
+                    <i class="bi bi-file-pdf fs-1 text-danger"></i>
+                    <h5 class="mt-3">Syllabus</h5>
+                    <p class="text-muted">Download syllabus for all classes</p>
+                    <a href="#" class="btn btn-outline-primary">Download</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card p-4 h-100 text-center">
+                    <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+                    <h5 class="mt-3">Admission Form</h5>
+                    <p class="text-muted">Printable admission form</p>
+                    <a href="{% url 'admissions' %}" class="btn btn-outline-primary">Download</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card p-4 h-100 text-center">
+                    <i class="bi bi-calendar fs-1 text-success"></i>
+                    <h5 class="mt-3">Date Sheet</h5>
+                    <p class="text-muted">Exam dates for all classes</p>
+                    <a href="#" class="btn btn-outline-primary">Download</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="card p-4 h-100 text-center">
+                    <i class="bi bi-file-earmark-pdf fs-1 text-warning"></i>
+                    <h5 class="mt-3">Fee Structure</h5>
+                    <p class="text-muted">Complete fee details</p>
+                    <a href="#" class="btn btn-outline-primary">Download</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card p-4 h-100 text-center">
+                    <i class="bi bi-list-check fs-1 text-info"></i>
+                    <h5 class="mt-3">School Rules</h5>
+                    <p class="text-muted">Rules and regulations</p>
+                    <a href="{% url 'school_rules' %}" class="btn btn-outline-primary">View</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card p-4 h-100 text-center">
+                    <i class="bi bi-calendar-check fs-1 text-primary"></i>
+                    <h5 class="mt-3">Holiday List</h5>
+                    <p class="text-muted">Complete holiday calendar</p>
+                    <a href="{% url 'holiday_calendar' %}" class="btn btn-outline-primary">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

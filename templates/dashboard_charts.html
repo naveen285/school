@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">📊 Analytics Dashboard</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="card bg-primary text-white p-3"><h6>Total Students</h6><h2>{{ total_students }}</h2></div></div>
+        <div class="col-md-3"><div class="card bg-success text-white p-3"><h6>Total Teachers</h6><h2>{{ total_teachers }}</h2></div></div>
+        <div class="col-md-3"><div class="card bg-info text-white p-3"><h6>Total Classes</h6><h2>{{ total_classes }}</h2></div></div>
+        <div class="col-md-3"><div class="card bg-warning text-white p-3"><h6>This Month Fees</h6><h2>₹{{ fee_collection|floatformat:0 }}</h2></div></div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-8"><div class="card p-3"><h5>💰 Monthly Fee Collection</h5>
+            <canvas id="feeChart" height="100"></canvas></div></div>
+        <div class="col-md-4"><div class="card p-3"><h5>📅 Today's Attendance</h5>
+            <canvas id="attChart"></canvas></div></div>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-8"><div class="card p-3"><h5>👥 Class-wise Students</h5>
+            <canvas id="classChart" height="100"></canvas></div></div>
+        <div class="col-md-4"><div class="card p-3"><h5>⚥ Gender Distribution</h5>
+            <canvas id="genderChart"></canvas></div></div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('feeChart'), {
+    type: 'line',
+    data: { labels: {{ months_labels|safe }},
+        datasets: [{ label: 'Fee Collection (₹)', data: {{ months_data|safe }},
+            borderColor: '#1e3a8a', backgroundColor: 'rgba(30, 58, 138, 0.1)',
+            borderWidth: 3, tension: 0.3, fill: true }] },
+    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+});
+new Chart(document.getElementById('attChart'), {
+    type: 'doughnut',
+    data: { labels: ['Present', 'Absent', 'Leave'],
+        datasets: [{ data: {{ att_data|safe }},
+            backgroundColor: ['#10b981', '#ef4444', '#f59e0b'] }] },
+    options: { responsive: true }
+});
+new Chart(document.getElementById('classChart'), {
+    type: 'bar',
+    data: { labels: {{ class_labels|safe }},
+        datasets: [{ label: 'Students', data: {{ class_data|safe }},
+            backgroundColor: '#3b82f6' }] },
+    options: { responsive: true }
+});
+new Chart(document.getElementById('genderChart'), {
+    type: 'doughnut',
+    data: { labels: ['Male', 'Female', 'Other'],
+        datasets: [{ data: {{ gender_data|safe }},
+            backgroundColor: ['#3b82f6', '#ec4899', '#8b5cf6'] }] },
+    options: { responsive: true }
+});
+</script>
+{% endblock %}

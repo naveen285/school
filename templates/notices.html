@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1>Notice Board</h1>
+        <p class="lead">Important updates and announcements</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        {% for n in notices %}
+        <div class="card notice-card mb-3" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <span class="badge bg-primary">{{ n.get_notice_type_display }}</span>
+                    <small class="text-muted"><i class="bi bi-calendar"></i> {{ n.publish_date }}</small>
+                </div>
+                <h4 class="mt-2">{{ n.title }}</h4>
+                <p class="mb-0">{{ n.content }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center"><p class="text-muted">No notices.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

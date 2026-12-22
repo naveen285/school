@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1>Privacy Policy</h1>
+        <p class="lead">Your privacy is important to us</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="card p-4" data-aos="fade-up">
+            <h3>Data Collection</h3>
+            <p>We collect personal information of students and parents for educational purposes only.</p>
+            <h3>Data Usage</h3>
+            <p>Student data is used only for academic administration, communication, and safety purposes.</p>
+            <h3>Data Protection</h3>
+            <p>We implement appropriate security measures to protect personal information from unauthorized access.</p>
+            <h3>Data Sharing</h3>
+            <p>We do not share student data with third parties except as required by law.</p>
+            <h3>Contact</h3>
+            <p>For privacy concerns, contact: {{ school.email }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

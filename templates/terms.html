@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1>Terms & Conditions</h1>
+        <p class="lead">Rules for using our website</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="card p-4" data-aos="fade-up">
+            <h3>Acceptance of Terms</h3>
+            <p>By using this website, you agree to these terms and conditions.</p>
+            <h3>Use of Website</h3>
+            <p>This website is for informational and educational purposes only.</p>
+            <h3>User Responsibilities</h3>
+            <p>Users must not misuse the website or attempt unauthorized access.</p>
+            <h3>Intellectual Property</h3>
+            <p>All content on this website is the property of {{ school.name }}.</p>
+            <h3>Changes to Terms</h3>
+            <p>We reserve the right to modify these terms at any time.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

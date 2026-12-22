@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Parent Portal</h2>
+    {% if children %}
+    <form method="get" class="mb-4">
+        <select name="child" class="form-select" onchange="this.form.submit()">
+            {% for c in children %}<option value="{{ c.id }}" {% if c == child %}selected{% endif %}>{{ c.full_name }} ({{ c.class_room }})</option>{% endfor %}
+        </select>
+    </form>
+    <div class="row g-3">
+        <div class="col-md-4"><div class="card p-3">
+            <h5>{{ child.full_name }}</h5>
+            <p class="mb-1"><strong>ID:</strong> {{ child.student_id }}</p>
+            <p class="mb-1"><strong>Class:</strong> {{ child.class_room }}</p>
+            <p class="mb-1"><strong>Roll:</strong> {{ child.roll_number }}</p>
+        </div></div>
+        <div class="col-md-8"><div class="card p-3">
+            <h5>Recent Attendance</h5>
+            <table class="table table-sm"><tr><th>Date</th><th>Status</th></tr>
+                {% for a in attendance %}<tr><td>{{ a.date }}</td><td><span class="badge bg-success">{{ a.status }}</span></td></tr>{% endfor %}
+            </table>
+        </div></div>
+    </div>
+    <div class="card p-3 mt-3"><h5>Homework</h5>
+        {% for h in homework %}<div class="border-bottom py-2"><strong>{{ h.subject }}:</strong> {{ h.title }} — <small>Due: {{ h.due_date }}</small><p class="mb-0">{{ h.description }}</p></div>
+        {% empty %}<p>No homework yet.</p>{% endfor %}
+    </div>
+    <div class="card p-3 mt-3"><h5>Fee Payments</h5>
+        <table class="table table-sm"><tr><th>Date</th><th>Receipt</th><th>Type</th><th>Amount</th></tr>
+            {% for f in fees %}<tr><td>{{ f.paid_date }}</td><td>{{ f.receipt_number }}</td><td>{{ f.fee_type }}</td><td>₹{{ f.amount }}</td></tr>{% endfor %}
+        </table>
+    </div>
+    {% else %}<p>No child linked. Contact school admin.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2>📝 Marks Entry — {{ exam.name }}</h2>
+    <form method="post" class="card p-4 mb-3">{% csrf_token %}
+        <div class="row g-2">
+            <div class="col-md-4"><input name="subject" class="form-control" placeholder="Subject" required></div>
+            <div class="col-md-3"><input name="max_marks" type="number" class="form-control" value="100"></div>
+        </div>
+        <table class="table table-bordered mt-3">
+            <thead class="table-dark"><tr><th>Student</th><th>Marks</th></tr></thead>
+            <tbody>{% for s in students %}
+            <tr><td>{{ s.full_name }} ({{ s.student_id }})</td>
+                <td><input name="marks_{{ s.id }}" type="number" class="form-control" min="0"></td></tr>
+            {% endfor %}</tbody>
+        </table>
+        <button class="btn btn-primary">💾 Save Marks</button>
+    </form>
+    <h4>Saved Subjects</h4>
+    {% for subj, marks in marks_by_subject.items %}
+    <div class="card p-3 mb-2"><h6>{{ subj }}</h6>
+        <table class="table table-sm">
+            {% for sid, m in marks.items %}<tr><td>{{ m.student.full_name }}</td><td>{{ m.obtained_marks }} / {{ m.max_marks }}</td><td>{{ m.grade }}</td></tr>{% endfor %}
+        </table>
+    </div>{% endfor %}
+</div>
+{% endblock %}

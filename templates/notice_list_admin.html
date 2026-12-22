@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Notices</h2><a href="{% url 'notice_add' %}" class="btn btn-primary">➕ Add Notice</a>
+    </div>
+    <table class="table"><thead class="table-dark"><tr><th>Title</th><th>Type</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>{% for n in notices %}<tr><td>{{ n.title }}</td><td>{{ n.get_notice_type_display }}</td>
+            <td>{{ n.publish_date }}</td><td><a href="{% url 'notice_delete' n.pk %}" class="btn btn-sm btn-danger">Delete</a></td></tr>{% endfor %}</tbody>
+    </table>
+</div>
+{% endblock %}

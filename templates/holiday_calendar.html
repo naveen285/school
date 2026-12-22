@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>📅 Holiday Calendar {{ selected_year }}</h2>
+        {% if request.user.is_authenticated and request.user.role != 'parent' %}
+        <a href="{% url 'holiday_add' %}" class="btn btn-primary">➕ Add Holiday</a>{% endif %}
+    </div>
+    <form method="get" class="mb-4"><select name="year" class="form-select w-auto" onchange="this.form.submit()">
+        {% for y in years %}<option value="{{ y }}" {% if y == selected_year %}selected{% endif %}>{{ y }}</option>{% endfor %}
+    </select></form>
+    {% for month_name, holidays in months.items %}
+    <div class="card mb-3"><div class="card-header bg-primary text-white"><h5 class="mb-0">{{ month_name }}</h5></div>
+        <div class="card-body"><table class="table table-sm mb-0">
+            <thead><tr><th>Date</th><th>Holiday</th><th>Type</th><th>Days</th><th>Action</th></tr></thead>
+            <tbody>{% for h in holidays %}
+            <tr><td>{{ h.date|date:"d M Y" }}{% if h.is_multi_day %} — {{ h.end_date|date:"d M Y" }}{% endif %}</td>
+                <td><strong>{{ h.name }}</strong></td>
+                <td><span class="badge bg-info">{{ h.get_holiday_type_display }}</span></td>
+                <td>{{ h.total_days }}</td>
+                <td>{% if request.user.is_authenticated and request.user.role != 'parent' %}
+                    <a href="{% url 'holiday_delete' h.pk %}" class="btn btn-sm btn-danger">Delete</a>{% endif %}</td></tr>
+            {% endfor %}</tbody>
+        </table></div></div>
+    {% empty %}<div class="alert alert-info">No holidays for {{ selected_year }}.</div>{% endfor %}
+</div>
+{% endblock %}

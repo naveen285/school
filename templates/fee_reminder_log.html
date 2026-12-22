@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>🎫 Fee Reminder Log</h2>
+        <a href="{% url 'trigger_fee_reminders' %}" class="btn btn-warning">🔔 Send Reminders Now</a>
+    </div>
+    <table class="table table-sm">
+        <thead class="table-dark"><tr><th>Time</th><th>Student</th><th>Month</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>{% for l in logs %}
+        <tr><td>{{ l.sent_at|date:"d-m-Y H:i" }}</td><td>{{ l.student.full_name }}</td>
+            <td>{{ l.month }}</td><td>₹{{ l.amount_due }}</td>
+            <td><span class="badge bg-success">{{ l.status }}</span></td></tr>
+        {% empty %}<tr><td colspan="5" class="text-center">No reminders yet.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

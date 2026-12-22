@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1>Photo Gallery</h1>
+        <p class="lead">Glimpses of our vibrant school life</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4" data-aos="fade-up">
+            <a href="{% url 'gallery' %}" class="btn btn-outline-primary btn-sm">All</a>
+            <a href="?cat=general" class="btn btn-outline-primary btn-sm">General</a>
+            <a href="?cat=annual" class="btn btn-outline-primary btn-sm">Annual Function</a>
+            <a href="?cat=sports" class="btn btn-outline-primary btn-sm">Sports Day</a>
+            <a href="?cat=cultural" class="btn btn-outline-primary btn-sm">Cultural</a>
+        </div>
+        <div class="row g-3">
+            {% for img in images %}
+            <div class="col-md-4 col-sm-6" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0 }}00">
+                <div class="gallery-item">
+                    <img src="{{ img.image.url }}" class="img-fluid rounded" style="height:250px;width:100%;object-fit:cover;" alt="{{ img.title }}">
+                    <div class="p-2 text-center"><small>{{ img.title }}</small></div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center"><p class="text-muted">No images yet.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

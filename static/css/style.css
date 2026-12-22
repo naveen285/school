@@ -1,0 +1,525 @@
+/* ==================== EXISTING ANIMATIONS ==================== */
+/* (Keep all existing animations from previous version) */
+
+/* ==================== 20-IMAGE SLIDER ==================== */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 85vh;
+    min-height: 600px;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.slider-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.slider-slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.75), rgba(15, 23, 42, 0.65));
+    z-index: 1;
+}
+
+.slider-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.slider-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.5);
+    animation: fadeInDown 1s ease-out;
+}
+
+.slider-content p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.slider-content .btn {
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* Slider Dots */
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.8);
+}
+
+.slider-dot.active {
+    background: #f59e0b;
+    width: 35px;
+    border-radius: 6px;
+    border-color: #f59e0b;
+}
+
+.slider-dot:hover {
+    background: rgba(255,255,255,0.8);
+    transform: scale(1.2);
+}
+
+/* Slider Arrows */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.slider-arrow:hover {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-arrow.prev { left: 25px; }
+.slider-arrow.next { right: 25px; }
+
+/* Slide Indicators at Top */
+.slider-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    z-index: 20;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+}
+
+/* Zoom Effect on Active Slide */
+.slider-slide.active {
+    animation: kenBurns 8s ease-out forwards;
+}
+
+@keyframes kenBurns {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* ==================== COLORFUL FOOTER ==================== */
+.footer-modern {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a8a 100%);
+    color: #e2e8f0;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+.footer-modern::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6, #3b82f6, #10b981, #f59e0b);
+    background-size: 300% 100%;
+    animation: gradientShift 4s ease infinite;
+}
+
+.footer-modern::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+.footer-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    overflow: hidden;
+}
+
+.footer-wave svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 60px;
+}
+
+.footer-wave .shape-fill {
+    fill: #f8fafc;
+}
+
+/* Footer Social Icons */
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-social a {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.footer-social a::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.2);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.footer-social a:hover::before {
+    transform: translateY(0);
+}
+
+.footer-social a:hover {
+    transform: translateY(-8px) scale(1.1) rotate(10deg);
+}
+
+.footer-social a.instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+.footer-social a.instagram:hover {
+    box-shadow: 0 10px 30px rgba(220, 39, 67, 0.5);
+}
+
+.footer-social a.youtube {
+    background: linear-gradient(45deg, #ff0000, #c4302b);
+}
+.footer-social a.youtube:hover {
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
+}
+
+.footer-social a.facebook {
+    background: linear-gradient(45deg, #1877f2, #0a5cbf);
+}
+.footer-social a.facebook:hover {
+    box-shadow: 0 10px 30px rgba(24, 119, 242, 0.5);
+}
+
+.footer-social a.whatsapp {
+    background: linear-gradient(45deg, #25D366, #128C7E);
+}
+.footer-social a.whatsapp:hover {
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+}
+
+.footer-social a.twitter {
+    background: linear-gradient(45deg, #1da1f2, #0d8bd9);
+}
+.footer-social a.twitter:hover {
+    box-shadow: 0 10px 30px rgba(29, 161, 242, 0.5);
+}
+
+.footer-social a.telegram {
+    background: linear-gradient(45deg, #0088cc, #0066aa);
+}
+.footer-social a.telegram:hover {
+    box-shadow: 0 10px 30px rgba(0, 136, 204, 0.5);
+}
+
+/* Footer Headings with Colored Border */
+.footer-modern h5 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-modern h5::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    border-radius: 2px;
+}
+
+/* Footer Links */
+.footer-modern ul li {
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.footer-modern ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    position: relative;
+    padding-left: 0;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.footer-modern ul li a::before {
+    content: '\F285';
+    font-family: 'bootstrap-icons';
+    margin-right: 0;
+    width: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    color: #f59e0b;
+}
+
+.footer-modern ul li a:hover {
+    color: #f59e0b;
+    padding-left: 8px;
+}
+
+.footer-modern ul li a:hover::before {
+    width: 20px;
+    margin-right: 5px;
+}
+
+/* Footer Newsletter */
+.footer-newsletter input {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    border-radius: 8px;
+}
+
+.footer-newsletter input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.footer-newsletter input:focus {
+    background: rgba(255,255,255,0.15);
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    color: #fff;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    background: rgba(0,0,0,0.3);
+    padding: 20px 0;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-bottom a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+    color: #f59e0b;
+}
+
+/* ==================== MODERN NAVBAR ==================== */
+.navbar-modern {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%) !important;
+    box-shadow: 0 4px 20px rgba(30, 58, 138, 0.3);
+    padding: 12px 0;
+    transition: all 0.4s ease;
+}
+
+.navbar-modern.scrolled {
+    background: rgba(30, 58, 138, 0.98) !important;
+    backdrop-filter: blur(15px);
+    padding: 8px 0;
+    box-shadow: 0 6px 30px rgba(30, 58, 138, 0.4);
+}
+
+.navbar-modern .navbar-brand {
+    display: flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #fff !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-modern .navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-modern .navbar-brand img {
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid rgba(245, 158, 11, 0.5);
+    transition: all 0.3s ease;
+}
+
+.navbar-modern .navbar-brand:hover img {
+    transform: rotate(10deg);
+    border-color: #f59e0b;
+}
+
+.navbar-modern .nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 600;
+    padding: 8px 15px !important;
+    margin: 0 2px;
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar-modern .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.navbar-modern .nav-link:hover {
+    color: #f59e0b !important;
+    background: rgba(255,255,255,0.1);
+}
+
+.navbar-modern .nav-link:hover::before {
+    width: 80%;
+}
+
+.navbar-modern .dropdown-menu {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    padding: 10px;
+    animation: fadeInDown 0.3s ease;
+}
+
+.navbar-modern .dropdown-item {
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.navbar-modern .dropdown-item:hover {
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.navbar-modern .btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: none;
+    font-weight: 700;
+    padding: 10px 25px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    transition: all 0.3s ease;
+}
+
+.navbar-modern .btn-warning:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6);
+}
+
+/* ==================== FLOATING WHATSAPP ==================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    z-index: 999;
+    text-decoration: none;
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 10px 35px rgba(37, 211, 102, 0.7);
+    color: #fff;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .hero-slider { height: 70vh; min-height: 500px; }
+    .slider-content h1 { font-size: 2.2rem; }
+    .slider-content p { font-size: 1.1rem; }
+    .slider-arrow { width: 40px; height: 40px; font-size: 18px; }
+    .slider-arrow.prev { left: 10px; }
+    .slider-arrow.next { right: 10px; }
+    .footer-social a { width: 45px; height: 45px; font-size: 18px; }
+}

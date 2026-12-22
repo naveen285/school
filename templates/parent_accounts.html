@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>👨‍👩‍👧 Parent Login Accounts</h2>
+        <div>
+            <a href="{% url 'generate_parent_accounts' %}" class="btn btn-success">
+                <i class="bi bi-magic"></i> Generate Accounts
+            </a>
+            <a href="{% url 'download_credentials_excel' %}" class="btn btn-primary">
+                <i class="bi bi-download"></i> Download Excel
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white p-3">
+                <h6>Total Students</h6>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white p-3">
+                <h6>Accounts Created</h6>
+                <h2>{{ created_count }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning text-white p-3">
+                <h6>Pending</h6>
+                <h2>{{ pending_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Credentials Table -->
+    <div class="card p-3">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Parent Mobile</th>
+                        <th>Username</th>
+                        <th>Password</th>
+                        <th>Sent?</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for c in credentials %}
+                    <tr>
+                        <td>{{ c.student.student_id }}</td>
+                        <td>{{ c.student.full_name }}</td>
+                        <td>{{ c.student.class_room }}</td>
+                        <td>{{ c.student.parent_mobile }}</td>
+                        <td><code>{{ c.username }}</code></td>
+                        <td><code>{{ c.password_plain }}</code></td>
+                        <td>
+                            {% if c.is_sent %}
+                                <span class="badge bg-success">✓ Sent</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'send_credentials' c.id %}"
+                               class="btn btn-sm btn-primary" title="Send SMS">
+                                <i class="bi bi-send"></i> Send
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">
+                            No parent accounts yet. Click "Generate Accounts" to start!
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-3">
+        <i class="bi bi-info-circle"></i>
+        <strong>How it works:</strong>
+        <ol class="mb-0 mt-2">
+            <li>Click <strong>"Generate Accounts"</strong> — accounts banenge automatically</li>
+            <li>Click <strong>"Download Excel"</strong> — saare credentials Excel me milenge</li>
+            <li>Click <strong>"Send"</strong> — parent ko SMS se credentials jayenge</li>
+            <li>Parent <code>/login/</code> pe jaake <strong>Parent</strong> button click kare</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

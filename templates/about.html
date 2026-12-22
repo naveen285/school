@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container text-center">
+        <h1>About Us</h1>
+        <p class="lead">Know more about {{ school.name }}</p>
+    </div>
+</div>
+
+<!-- History -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-6" data-aos="fade-right">
+                <h2 class="section-title">Our History</h2>
+                <p class="lead">{{ school.name }} was established with the vision of providing quality education to every child.</p>
+                <p>Over the years, we have grown into a premier institution known for academic excellence and holistic development.</p>
+                <p>We have consistently produced toppers, won inter-school competitions, and maintained a strong alumni network.</p>
+            </div>
+            <div class="col-md-6" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600" class="img-fluid rounded shadow" alt="School Building">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-up">
+                <div class="card h-100 p-4">
+                    <div class="feature-icon mx-0 mb-3"><i class="bi bi-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p class="text-muted">To provide a stimulating learning environment that encourages critical thinking, creativity, and ethical values.</p>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 p-4">
+                    <div class="feature-icon mx-0 mb-3"><i class="bi bi-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p class="text-muted">To be a leading institution that nurtures young minds to become responsible, compassionate, and globally competent citizens.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-3" data-aos="zoom-in"><div class="stat-card">
+                <div class="stat-number" data-counter="1500">0</div><p>Students</p></div></div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100"><div class="stat-card" style="background: linear-gradient(135deg, #10b981, #059669);">
+                <div class="stat-number" data-counter="80">0</div><p>Teachers</p></div></div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200"><div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <div class="stat-number" data-counter="20">0</div><p>Years</p></div></div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                <div class="stat-number" data-counter="250">0</div><p>Awards</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Affiliation -->
+<section class="py-5 bg-light">
+    <div class="container text-center" data-aos="fade-up">
+        <h2 class="section-title">Affiliation & Recognition</h2>
+        <div class="row mt-4">
+            <div class="col-md-4"><div class="card p-4"><i class="bi bi-patch-check fs-1 text-primary"></i><h5>CBSE Affiliated</h5></div></div>
+            <div class="col-md-4"><div class="card p-4"><i class="bi bi-award fs-1 text-primary"></i><h5>ISO Certified</h5></div></div>
+            <div class="col-md-4"><div class="card p-4"><i class="bi bi-star fs-1 text-primary"></i><h5>Government Recognized</h5></div></div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

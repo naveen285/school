@@ -1,0 +1,1102 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- ==================== NOTICE TICKER (Scrolling Bar) ==================== -->
+{% if notices %}
+<div class="notice-ticker">
+    <div class="container d-flex align-items-center">
+        <span class="ticker-label"><i class="bi bi-megaphone-fill"></i> LATEST</span>
+        <div class="ticker-content">
+            <div class="ticker-track">
+                {% for n in notices %}
+                <span class="ticker-item">📢 {{ n.title }} — {{ n.content|truncatewords:8 }}</span>
+                {% endfor %}
+                {% for n in notices %}
+                <span class="ticker-item">📢 {{ n.title }} — {{ n.content|truncatewords:8 }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- ==================== 20-IMAGE HERO SLIDER ==================== -->
+<section class="hero-slider" id="heroSlider">
+    <div class="slider-progress" id="sliderProgress"></div>
+
+    <div class="slider-track" id="sliderTrack">
+        <div class="slider-slide active" style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🎓 Admissions Open 2025-26</span>
+                <h1>Welcome to {{ school.name }}</h1>
+                <p>{{ school.tagline }}</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap mt-3">
+                    <a href="{% url 'admissions' %}" class="btn btn-warning btn-lg px-5 py-3">
+                        <i class="bi bi-mortarboard-fill"></i> Apply Now
+                    </a>
+                    <a href="{% url 'about' %}" class="btn btn-outline-light btn-lg px-5 py-3">
+                        <i class="bi bi-play-circle"></i> Know More
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">💻 Smart Learning</span>
+                <h1>Modern Smart Classrooms</h1>
+                <p>Digital boards, interactive learning & modern teaching</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-laptop"></i> Explore Facilities
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">📚 Rich Library</span>
+                <h1>Knowledge is Power</h1>
+                <p>10,000+ books, digital resources & quiet study zones</p>
+                <a href="{% url 'library' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-book"></i> View Library
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🏆 Sports Excellence</span>
+                <h1>Champions in Making</h1>
+                <p>State-level sports facilities & trained coaches</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-trophy"></i> Sports Facilities
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🔬 Science Labs</span>
+                <h1>Practical Learning</h1>
+                <p>Physics, Chemistry & Biology labs with modern equipment</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-flask"></i> Explore Labs
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">👨‍🏫 Expert Teachers</span>
+                <h1>Dedicated Educators</h1>
+                <p>Experienced teachers shaping bright futures</p>
+                <a href="{% url 'teachers' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-people"></i> Meet Teachers
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">💻 Computer Lab</span>
+                <h1>Tech-Ready Campus</h1>
+                <p>Modern computer labs with high-speed internet</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-pc-display"></i> Tech Facilities
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🎭 Annual Function</span>
+                <h1>Celebrating Talent</h1>
+                <p>Annual events showcasing student achievements</p>
+                <a href="{% url 'gallery' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-images"></i> View Gallery
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🎨 Cultural Programs</span>
+                <h1>Diversity & Creativity</h1>
+                <p>Celebrating culture, art & traditions</p>
+                <a href="{% url 'gallery' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-music-note"></i> Cultural Events
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🛡️ Safe Campus</span>
+                <h1>Your Child's Safety First</h1>
+                <p>24/7 CCTV surveillance & trained security staff</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-shield-check"></i> Safety Measures
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1519452575417-564c1401ecc0?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🚌 Transport</span>
+                <h1>Safe & Reliable Transport</h1>
+                <p>GPS-tracked buses covering all major routes</p>
+                <a href="{% url 'transport' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-bus-front"></i> Bus Routes
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1588072432836-e10032774350?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🎨 Art & Craft</span>
+                <h1>Nurturing Creativity</h1>
+                <p>Art, craft & creative expression for every child</p>
+                <a href="{% url 'gallery' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-palette"></i> View Gallery
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🎵 Music & Dance</span>
+                <h1>Performing Arts</h1>
+                <p>Music, dance & drama for holistic growth</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-music-note-beamed"></i> Arts Facilities
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">👨‍👩‍👧 Parent Community</span>
+                <h1>Strong Partnership</h1>
+                <p>Active parent involvement in school life</p>
+                <a href="{% url 'contact' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-people"></i> Get Involved
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🏆 Academic Excellence</span>
+                <h1>100% Results</h1>
+                <p>Consistent top results year after year</p>
+                <a href="{% url 'results' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-trophy-fill"></i> View Results
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">📖 Smart Classes</span>
+                <h1>Interactive Learning</h1>
+                <p>Smart boards & multimedia content in every class</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-easel"></i> Smart Classes
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🌳 Spacious Playground</span>
+                <h1>Outdoor Sports</h1>
+                <p>Large playground with all sports facilities</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-tree"></i> Sports Ground
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🧘 Yoga & Wellness</span>
+                <h1>Healthy Body, Healthy Mind</h1>
+                <p>Daily yoga & wellness programs for students</p>
+                <a href="{% url 'facilities' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-heart-pulse"></i> Wellness Programs
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">💼 Career Guidance</span>
+                <h1>Future-Ready Students</h1>
+                <p>Career counseling & competitive exam preparation</p>
+                <a href="{% url 'academics' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-briefcase"></i> Career Programs
+                </a>
+            </div>
+        </div>
+
+        <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600');">
+            <div class="slider-content">
+                <span class="slider-badge">🎓 Join Our Family</span>
+                <h1>Be Part of Us</h1>
+                <p>Join our vibrant school community today</p>
+                <a href="{% url 'admissions' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="bi bi-pencil-square"></i> Apply Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <button class="slider-arrow prev" id="prevSlide" type="button">
+        <i class="bi bi-chevron-left"></i>
+    </button>
+    <button class="slider-arrow next" id="nextSlide" type="button">
+        <i class="bi bi-chevron-right"></i>
+    </button>
+
+    <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<!-- ==================== QUICK STATS BAR ==================== -->
+<section class="quick-stats-bar">
+    <div class="container">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="quick-stat">
+                    <i class="bi bi-people-fill"></i>
+                    <div class="counter" data-counter="1500">0</div>
+                    <small>Students</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="quick-stat">
+                    <i class="bi bi-person-badge-fill"></i>
+                    <div class="counter" data-counter="80">0</div>
+                    <small>Teachers</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="quick-stat">
+                    <i class="bi bi-trophy-fill"></i>
+                    <div class="counter" data-counter="250">0</div>
+                    <small>Awards</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="quick-stat">
+                    <i class="bi bi-calendar-check-fill"></i>
+                    <div class="counter" data-counter="20">0</div>
+                    <small>Years</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ACHIEVEMENTS SECTION ==================== -->
+<section class="py-5 achievements-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold">🏆 Our Achievements</h2>
+            <p class="lead text-muted mt-2">Proud moments that define our excellence</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="0">
+                <div class="achievement-card">
+                    <div class="achievement-icon"><i class="bi bi-trophy"></i></div>
+                    <h3 class="counter" data-counter="98">0</h3>
+                    <p>Board Exam Pass %</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="achievement-card">
+                    <div class="achievement-icon"><i class="bi bi-star-fill"></i></div>
+                    <h3 class="counter" data-counter="50">0</h3>
+                    <p>State Toppers</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="achievement-card">
+                    <div class="achievement-icon"><i class="bi bi-award"></i></div>
+                    <h3 class="counter" data-counter="250">0</h3>
+                    <p>Total Awards</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="achievement-card">
+                    <div class="achievement-icon"><i class="bi bi-emoji-smile"></i></div>
+                    <h3 class="counter" data-counter="100">0</h3>
+                    <p>Happy Parents %</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHY CHOOSE US ==================== -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Why Choose Us</h2>
+            <p class="lead text-muted mt-3">We provide the best education with modern facilities</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-laptop"></i></div>
+                    <h4>Smart Classes</h4>
+                    <p class="text-muted">Digital learning with modern smart boards and interactive sessions.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-flask"></i></div>
+                    <h4>Science & Computer Labs</h4>
+                    <p class="text-muted">Well-equipped labs for practical learning and experiments.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                    <h4>CCTV Security</h4>
+                    <p class="text-muted">Safe campus with 24/7 surveillance and trained security staff.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-book"></i></div>
+                    <h4>Rich Library</h4>
+                    <p class="text-muted">Thousands of books, journals, and digital resources.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-bus-front"></i></div>
+                    <h4>Transport Facility</h4>
+                    <p class="text-muted">Safe and reliable bus service covering all major routes.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-heart-pulse"></i></div>
+                    <h4>Health & Wellness</h4>
+                    <p class="text-muted">Regular health checkups and counseling sessions for students.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PRINCIPAL MESSAGE ==================== -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-4 text-center" data-aos="fade-right">
+                <div class="principal-avatar">
+                    <i class="bi bi-person-circle" style="font-size: 10rem; color: #1e3a8a;"></i>
+                </div>
+            </div>
+            <div class="col-md-8" data-aos="fade-left">
+                <h2 class="section-title mb-3">Principal's Welcome Message</h2>
+                <h5 class="text-primary mb-3">{{ school.principal_name }}</h5>
+                <blockquote class="principal-quote">
+                    "{{ school.principal_message }}"
+                </blockquote>
+                <p class="text-muted">At {{ school.name }}, we believe in nurturing every child's potential and preparing them for a bright future.</p>
+                <a href="{% url 'about' %}" class="btn btn-primary btn-animated mt-2">
+                    <i class="bi bi-arrow-right"></i> Read More
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== VIDEO TOUR SECTION ==================== -->
+<section class="py-5 video-tour-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">🎥 Virtual School Tour</h2>
+            <p class="lead text-muted mt-3">Take a virtual tour of our campus</p>
+        </div>
+        <div class="row justify-content-center" data-aos="zoom-in">
+            <div class="col-lg-10">
+                <div class="video-wrapper">
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                                title="School Tour" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TOPPERS SHOWCASE ==================== -->
+<section class="py-5 toppers-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">🌟 Our Star Students</h2>
+            <p class="lead text-muted mt-3">Meet our toppers who make us proud</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="topper-card">
+                    <div class="topper-rank">🥇</div>
+                    <div class="topper-photo">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <h4>Rahul Sharma</h4>
+                    <p class="topper-class">Class 12 — Science</p>
+                    <div class="topper-score">98.5%</div>
+                    <p class="text-muted small">School Topper 2025</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="topper-card">
+                    <div class="topper-rank">🥈</div>
+                    <div class="topper-photo">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <h4>Priya Patel</h4>
+                    <p class="topper-class">Class 12 — Commerce</p>
+                    <div class="topper-score">97.2%</div>
+                    <p class="text-muted small">2nd Position 2025</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="topper-card">
+                    <div class="topper-rank">🥉</div>
+                    <div class="topper-photo">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <h4>Amit Kumar</h4>
+                    <p class="topper-class">Class 10</p>
+                    <div class="topper-score">96.8%</div>
+                    <p class="text-muted small">3rd Position 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== OUR FACILITIES ==================== -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Our Facilities</h2>
+            <p class="lead text-muted mt-3">Everything your child needs for a bright future</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="0">
+                <div class="card h-100 text-center p-4">
+                    <i class="bi bi-easel fs-1 text-primary card-icon"></i>
+                    <h5 class="mt-3">Smart Classrooms</h5>
+                    <p class="text-muted small">Interactive digital boards</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="card h-100 text-center p-4">
+                    <i class="bi bi-pc-display fs-1 text-primary card-icon"></i>
+                    <h5 class="mt-3">Computer Lab</h5>
+                    <p class="text-muted small">Modern computers</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="card h-100 text-center p-4">
+                    <i class="bi bi-tree fs-1 text-primary card-icon"></i>
+                    <h5 class="mt-3">Playground</h5>
+                    <p class="text-muted small">Sports facilities</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="card h-100 text-center p-4">
+                    <i class="bi bi-music-note fs-1 text-primary card-icon"></i>
+                    <h5 class="mt-3">Auditorium</h5>
+                    <p class="text-muted small">Cultural programs</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'facilities' %}" class="btn btn-primary btn-animated">
+                <i class="bi bi-arrow-right"></i> View All Facilities
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== STUDENT LIFE ==================== -->
+<section class="py-5 student-life-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">🎨 Student Life</h2>
+            <p class="lead text-muted mt-3">Beyond academics — holistic development</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="student-life-card">
+                    <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=500" class="card-img-top" alt="Sports">
+                    <div class="card-body">
+                        <h4>🏆 Sports & Athletics</h4>
+                        <p class="text-muted">Cricket, football, basketball, volleyball & athletics with trained coaches</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="student-life-card">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=500" class="card-img-top" alt="Arts">
+                    <div class="card-body">
+                        <h4>🎨 Arts & Craft</h4>
+                        <p class="text-muted">Painting, drawing, craft work & creative workshops</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="student-life-card">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500" class="card-img-top" alt="Music">
+                    <div class="card-body">
+                        <h4>🎵 Music & Dance</h4>
+                        <p class="text-muted">Vocal music, instruments, classical & western dance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHY PARENTS TRUST US ==================== -->
+<section class="py-5 trust-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">💝 Why Parents Trust Us</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="0">
+                <div class="trust-item">
+                    <i class="bi bi-shield-lock"></i>
+                    <h5>Safe Campus</h5>
+                    <p class="text-muted small">24/7 CCTV & security</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="trust-item">
+                    <i class="bi bi-people"></i>
+                    <h5>Small Classes</h5>
+                    <p class="text-muted small">Personal attention</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="trust-item">
+                    <i class="bi bi-graph-up"></i>
+                    <h5>Regular Updates</h5>
+                    <p class="text-muted small">SMS & WhatsApp alerts</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="trust-item">
+                    <i class="bi bi-award"></i>
+                    <h5>Qualified Teachers</h5>
+                    <p class="text-muted small">Experienced educators</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="trust-item">
+                    <i class="bi bi-heart"></i>
+                    <h5>Caring Environment</h5>
+                    <p class="text-muted small">Holistic development</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="trust-item">
+                    <i class="bi bi-star"></i>
+                    <h5>Proven Results</h5>
+                    <p class="text-muted small">100% board results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== LATEST NEWS & ANNOUNCEMENTS ==================== -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Latest News & Announcements</h2>
+            <p class="lead text-muted mt-3">Stay updated with school events</p>
+        </div>
+        <div class="row g-4">
+            {% for n in notices %}
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <div class="card notice-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-primary">{{ n.get_notice_type_display }}</span>
+                            <small class="text-muted"><i class="bi bi-calendar"></i> {{ n.publish_date }}</small>
+                        </div>
+                        <h5 class="mt-2">{{ n.title }}</h5>
+                        <p class="mb-0 text-muted">{{ n.content|truncatewords:20 }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No notices yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'notices' %}" class="btn btn-primary btn-animated">
+                <i class="bi bi-arrow-right"></i> View All Notices
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GALLERY PREVIEW ==================== -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Photo Gallery</h2>
+            <p class="lead text-muted mt-3">Glimpses of our vibrant school life</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="0">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500" class="img-fluid rounded" alt="Classroom">
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500" class="img-fluid rounded" alt="Library">
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=500" class="img-fluid rounded" alt="Sports">
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500" class="img-fluid rounded" alt="Annual Function">
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=500" class="img-fluid rounded" alt="Art">
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500" class="img-fluid rounded" alt="Cultural">
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'gallery' %}" class="btn btn-primary btn-animated">
+                <i class="bi bi-images"></i> View Full Gallery
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONIALS CAROUSEL ==================== -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">What Parents Say</h2>
+        </div>
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card text-center">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <p class="lead mt-3">"Excellent school with dedicated teachers. My child has shown remarkable improvement in academics and confidence."</p>
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-person-circle fs-1 text-primary me-2"></i>
+                                    <div class="text-start">
+                                        <strong>Rajesh Kumar</strong>
+                                        <div class="small text-muted">Parent of Class 5 Student</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card text-center">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <p class="lead mt-3">"The facilities and infrastructure are excellent. The teachers truly care about every student's progress."</p>
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-person-circle fs-1 text-primary me-2"></i>
+                                    <div class="text-start">
+                                        <strong>Priya Sharma</strong>
+                                        <div class="small text-muted">Parent of Class 8 Student</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card text-center">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <p class="lead mt-3">"Best decision we made for our children. The balance between academics and extracurriculars is perfect."</p>
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-person-circle fs-1 text-primary me-2"></i>
+                                    <div class="text-start">
+                                        <strong>Amit Patel</strong>
+                                        <div class="small text-muted">Parent of Class 10 Student</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+            </button>
+            <button class="carousel-control-next" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== UPCOMING EVENTS ==================== -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Upcoming Events</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="card h-100 event-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded p-2 me-3">
+                                <div class="text-center">
+                                    <div class="fw-bold">15</div>
+                                    <div class="small">JAN</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Annual Sports Day</h5>
+                                <small class="text-muted">School Playground</small>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-0">Annual sports competition with participation from all classes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 event-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success text-white rounded p-2 me-3">
+                                <div class="text-center">
+                                    <div class="fw-bold">26</div>
+                                    <div class="small">JAN</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Republic Day</h5>
+                                <small class="text-muted">School Campus</small>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-0">Flag hoisting ceremony and cultural program.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100 event-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning text-white rounded p-2 me-3">
+                                <div class="text-center">
+                                    <div class="fw-bold">10</div>
+                                    <div class="small">FEB</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Science Exhibition</h5>
+                                <small class="text-muted">School Auditorium</small>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-0">Students showcase their science projects and experiments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FAQ PREVIEW ==================== -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">❓ Frequently Asked Questions</h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqPreview">
+                    <div class="accordion-item" data-aos="fade-up">
+                        <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            What is the admission process?</button></h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqPreview">
+                            <div class="accordion-body">Fill the online admission form, submit required documents, pay registration fee, and receive confirmation.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            What are the school timings?</button></h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqPreview">
+                            <div class="accordion-body">School timings are 8:00 AM to 2:00 PM for all classes.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Is transport facility available?</button></h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqPreview">
+                            <div class="accordion-body">Yes, we provide safe bus service covering all major routes in the city.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            How can I pay fees online?</button></h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqPreview">
+                            <div class="accordion-body">Parents can pay fees online through the parent portal using Razorpay (credit/debit card, UPI, net banking).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'faq' %}" class="btn btn-primary btn-animated">
+                <i class="bi bi-arrow-right"></i> View All FAQ
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== OUR PARTNERS ==================== -->
+<section class="py-5 partners-section">
+    <div class="container">
+        <div class="text-center mb-4" data-aos="fade-up">
+            <h2 class="display-6 fw-bold">Our Affiliations & Partners</h2>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6" data-aos="zoom-in">
+                <div class="partner-box">
+                    <i class="bi bi-patch-check-fill fs-1 text-primary"></i>
+                    <h6 class="mt-2">CBSE Affiliated</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="partner-box">
+                    <i class="bi bi-award-fill fs-1 text-success"></i>
+                    <h6 class="mt-2">ISO 9001:2015</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="partner-box">
+                    <i class="bi bi-star-fill fs-1 text-warning"></i>
+                    <h6 class="mt-2">Govt Recognized</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="partner-box">
+                    <i class="bi bi-globe fs-1 text-info"></i>
+                    <h6 class="mt-2">Global Standards</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== MAP SECTION ==================== -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-4" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">📍 Find Us</h2>
+        </div>
+        <div class="row justify-content-center" data-aos="zoom-in">
+            <div class="col-lg-10">
+                <div class="map-wrapper">
+                    <iframe src="https://maps.google.com/maps?q=Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="400" style="border:0;border-radius:16px;" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== NEWSLETTER CTA ==================== -->
+<section class="py-5 newsletter-section">
+    <div class="container">
+        <div class="newsletter-box" data-aos="zoom-in">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <h2 class="text-white mb-2">📬 Subscribe to Newsletter</h2>
+                    <p class="text-white-50 mb-0">Get updates about admissions, events & school news</p>
+                </div>
+                <div class="col-md-5">
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-lg" placeholder="Enter your email" required>
+                            <button class="btn btn-warning btn-lg" type="submit">
+                                <i class="bi bi-send"></i> Subscribe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CTA SECTION ==================== -->
+<section class="py-5 cta-section">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="display-5 fw-bold mb-3">Ready to Join Our School?</h2>
+        <p class="lead mb-4">Admissions are open for the new academic year. Apply now!</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'admissions' %}" class="btn btn-warning btn-lg btn-animated px-5 py-3">
+                <i class="bi bi-pencil-square"></i> Apply Online Now
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg btn-animated px-5 py-3">
+                <i class="bi bi-telephone"></i> Call Us
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+<!-- ==================== SLIDER SCRIPT ==================== -->
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var track = document.getElementById('sliderTrack');
+    var slides = document.querySelectorAll('.slider-slide');
+    var dotsContainer = document.getElementById('sliderDots');
+    var prevBtn = document.getElementById('prevSlide');
+    var nextBtn = document.getElementById('nextSlide');
+    var progressBar = document.getElementById('sliderProgress');
+    var sliderContainer = document.getElementById('heroSlider');
+
+    if (!track || slides.length === 0 || !dotsContainer) {
+        console.error('SLIDER ELEMENTS NOT FOUND!');
+        return;
+    }
+
+    var currentIndex = 0;
+    var totalSlides = slides.length;
+    var slideDuration = 5000;
+    var autoPlayInterval = null;
+    var progressInterval = null;
+    var progressValue = 0;
+
+    for (var i = 0; i < totalSlides; i++) {
+        (function(index) {
+            var dot = document.createElement('div');
+            dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+            dot.addEventListener('click', function() {
+                goToSlide(index);
+                restartAutoPlay();
+            });
+            dotsContainer.appendChild(dot);
+        })(i);
+    }
+
+    var dots = dotsContainer.querySelectorAll('.slider-dot');
+
+    function goToSlide(index) {
+        if (index < 0) index = totalSlides - 1;
+        if (index >= totalSlides) index = 0;
+        currentIndex = index;
+        track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+        for (var i = 0; i < dots.length; i++) {
+            dots[i].classList.toggle('active', i === currentIndex);
+        }
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    function resetProgress() {
+        if (progressInterval) clearInterval(progressInterval);
+        progressValue = 0;
+        if (progressBar) progressBar.style.width = '0%';
+        progressInterval = setInterval(function() {
+            progressValue += 100 / (slideDuration / 100);
+            if (progressValue >= 100) {
+                clearInterval(progressInterval);
+            } else if (progressBar) {
+                progressBar.style.width = progressValue + '%';
+            }
+        }, 100);
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        autoPlayInterval = setInterval(nextSlide, slideDuration);
+        resetProgress();
+    }
+
+    function stopAutoPlay() {
+        if (autoPlayInterval) clearInterval(autoPlayInterval);
+        if (progressInterval) clearInterval(progressInterval);
+    }
+
+    function restartAutoPlay() { startAutoPlay(); }
+
+    if (nextBtn) nextBtn.addEventListener('click', function() { nextSlide(); restartAutoPlay(); });
+    if (prevBtn) prevBtn.addEventListener('click', function() { prevSlide(); restartAutoPlay(); });
+    if (sliderContainer) {
+        sliderContainer.addEventListener('mouseenter', stopAutoPlay);
+        sliderContainer.addEventListener('mouseleave', startAutoPlay);
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight') { nextSlide(); restartAutoPlay(); }
+        else if (e.key === 'ArrowLeft') { prevSlide(); restartAutoPlay(); }
+    });
+
+    var touchStartX = 0;
+    var touchEndX = 0;
+    if (sliderContainer) {
+        sliderContainer.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; });
+        sliderContainer.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) { nextSlide(); restartAutoPlay(); }
+            else if (touchEndX > touchStartX + 50) { prevSlide(); restartAutoPlay(); }
+        });
+    }
+
+    startAutoPlay();
+});
+</script>
+{% endblock %}

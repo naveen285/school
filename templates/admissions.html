@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1>Online Admission</h1>
+        <p class="lead">Apply for the 2025-26 academic year</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6" data-aos="fade-right">
+                <h2 class="section-title">Admission Process</h2>
+                <div class="mt-4">
+                    <div class="d-flex mb-3"><div class="badge bg-primary me-3">1</div><div><strong>Fill Online Form</strong><p class="text-muted mb-0">Complete the admission form</p></div></div>
+                    <div class="d-flex mb-3"><div class="badge bg-primary me-3">2</div><div><strong>Submit Documents</strong><p class="text-muted mb-0">Upload required documents</p></div></div>
+                    <div class="d-flex mb-3"><div class="badge bg-primary me-3">3</div><div><strong>Pay Registration Fee</strong><p class="text-muted mb-0">Pay online or at school office</p></div></div>
+                    <div class="d-flex mb-3"><div class="badge bg-primary me-3">4</div><div><strong>Get Confirmation</strong><p class="text-muted mb-0">Receive admission confirmation</p></div></div>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-left">
+                <div class="card p-4">
+                    <h3 class="mb-3">Admission Form</h3>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3"><label class="form-label">Student Name</label>{{ form.student_name }}</div>
+                        <div class="mb-3"><label class="form-label">Date of Birth</label>{{ form.dob }}</div>
+                        <div class="mb-3"><label class="form-label">Parent Name</label>{{ form.parent_name }}</div>
+                        <div class="mb-3"><label class="form-label">Parent Mobile</label>{{ form.parent_mobile }}</div>
+                        <div class="mb-3"><label class="form-label">Class Applying For</label>{{ form.class_applied }}</div>
+                        <div class="mb-3"><label class="form-label">Photo</label>{{ form.photo }}</div>
+                        <div class="mb-3"><label class="form-label">Notes</label>{{ form.notes }}</div>
+                        <button class="btn btn-primary w-100 btn-animated">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

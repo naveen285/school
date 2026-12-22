@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1>Examination Details</h1>
+        <p class="lead">Exam schedule and grading system</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-up">
+                <div class="card p-4 h-100">
+                    <h4>Exam Schedule</h4>
+                    <table class="table table-bordered mt-3">
+                        <thead class="table-primary">
+                            <tr><th>Exam</th><th>Month</th><th>Weightage</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Unit Test 1</td><td>July</td><td>10%</td></tr>
+                            <tr><td>Half Yearly</td><td>October</td><td>30%</td></tr>
+                            <tr><td>Unit Test 2</td><td>December</td><td>10%</td></tr>
+                            <tr><td>Annual Exam</td><td>March</td><td>50%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="card p-4 h-100">
+                    <h4>Grading System</h4>
+                    <table class="table table-bordered mt-3">
+                        <thead class="table-primary">
+                            <tr><th>Marks %</th><th>Grade</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>90-100</td><td><span class="badge bg-success">A+</span></td><td>Outstanding</td></tr>
+                            <tr><td>80-89</td><td><span class="badge bg-success">A</span></td><td>Excellent</td></tr>
+                            <tr><td>70-79</td><td><span class="badge bg-info">B+</span></td><td>Very Good</td></tr>
+                            <tr><td>60-69</td><td><span class="badge bg-info">B</span></td><td>Good</td></tr>
+                            <tr><td>50-59</td><td><span class="badge bg-warning">C</span></td><td>Average</td></tr>
+                            <tr><td>33-49</td><td><span class="badge bg-warning">D</span></td><td>Needs Improvement</td></tr>
+                            <tr><td>Below 33</td><td><span class="badge bg-danger">F</span></td><td>Fail</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

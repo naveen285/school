@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2>📚 Library Management</h2>
+    <a href="{% url 'book_add' %}" class="btn btn-primary mb-2">➕ Add Book</a>
+    <a href="{% url 'issue_book' %}" class="btn btn-success mb-2">📤 Issue Book</a>
+    {% if show_book_form %}<div class="card p-3 mb-3"><h5>Add Book</h5>
+        <form method="post">{% csrf_token %}{{ book_form.as_p }}<button class="btn btn-primary">Save</button></form></div>{% endif %}
+    {% if show_issue_form %}<div class="card p-3 mb-3"><h5>Issue Book</h5>
+        <form method="post">{% csrf_token %}{{ issue_form.as_p }}<button class="btn btn-success">Issue</button></form></div>{% endif %}
+    <h4>Books</h4>
+    <table class="table"><tr><th>ID</th><th>Title</th><th>Author</th><th>Total</th><th>Available</th></tr>
+        {% for b in books %}<tr><td>{{ b.book_id }}</td><td>{{ b.title }}</td><td>{{ b.author }}</td><td>{{ b.total_copies }}</td><td>{{ b.available_copies }}</td></tr>{% endfor %}
+    </table>
+    <h4>Issued Books</h4>
+    <table class="table"><tr><th>Book</th><th>Student</th><th>Issued</th><th>Due</th><th>Action</th></tr>
+        {% for i in issues %}<tr><td>{{ i.book.title }}</td><td>{{ i.student.full_name }}</td><td>{{ i.issue_date }}</td><td>{{ i.return_date }}</td>
+            <td><a href="{% url 'return_book' i.id %}" class="btn btn-sm btn-warning">Return</a></td></tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}

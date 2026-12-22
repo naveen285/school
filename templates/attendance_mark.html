@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2>📅 Mark Attendance</h2>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4"><select name="class" class="form-select" onchange="this.form.submit()">
+            <option value="">-- Select Class --</option>
+            {% for c in classes %}<option value="{{ c.id }}" {% if c.id|stringformat:"s" == selected_class %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select></div>
+        <div class="col-md-4"><input type="date" name="date" value="{{ selected_date }}" class="form-control" onchange="this.form.submit()"></div>
+    </form>
+    {% if students %}
+    <form method="post">{% csrf_token %}
+        <table class="table table-bordered">
+            <thead class="table-dark"><tr><th>ID</th><th>Name</th><th>Present</th><th>Absent</th><th>Leave</th></tr></thead>
+            <tbody>{% for s in students %}
+            <tr><td>{{ s.student_id }}</td><td>{{ s.full_name }}</td>
+                <td><input type="radio" name="status_{{ s.id }}" value="present" checked></td>
+                <td><input type="radio" name="status_{{ s.id }}" value="absent"></td>
+                <td><input type="radio" name="status_{{ s.id }}" value="leave"></td>
+            </tr>{% endfor %}</tbody>
+        </table>
+        <button class="btn btn-primary">💾 Save Attendance</button>
+    </form>
+    {% else %}<p class="text-muted">Select a class.</p>{% endif %}
+</div>
+{% endblock %}

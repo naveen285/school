@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4"><h2>💳 Online Payments</h2>
+    <table class="table table-sm">
+        <thead class="table-dark"><tr><th>Date</th><th>Student</th><th>Amount</th><th>Order ID</th><th>Status</th></tr></thead>
+        <tbody>{% for p in payments %}
+        <tr><td>{{ p.created_at|date:"d-m-Y H:i" }}</td><td>{{ p.student.full_name }}</td>
+            <td>₹{{ p.amount }}</td><td><small>{{ p.razorpay_order_id }}</small></td>
+            <td><span class="badge bg-success">{{ p.status }}</span></td></tr>
+        {% empty %}<tr><td colspan="5" class="text-center">No online payments.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

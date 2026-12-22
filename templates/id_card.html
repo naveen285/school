@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2>🖨️ ID Card Generator</h2>
+    <div class="card p-4">
+        <p>Select a student to generate ID card:</p>
+        <a href="{% url 'student_list' %}" class="btn btn-primary">Go to Student List</a>
+        <p class="mt-3 text-muted">From Student List, click on ID Card button next to any student.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4"><h2>✉️ Send Manual Notification</h2>
+    <div class="card p-4"><form method="post">{% csrf_token %}
+        <div class="mb-3"><label>Recipients</label>
+            <textarea name="recipients" class="form-control" rows="6" placeholder="email1@x.com&#10;9876543210"></textarea></div>
+        <div class="mb-3"><label>Type</label>
+            <select name="type" class="form-select">
+                <option value="email">Email</option><option value="sms">SMS</option><option value="both">Both</option>
+            </select></div>
+        <div class="mb-3"><label>Subject</label><input name="subject" class="form-control"></div>
+        <div class="mb-3"><label>Message</label><textarea name="message" class="form-control" rows="4" required></textarea></div>
+        <button class="btn btn-primary">📤 Send</button>
+    </form></div>
+</div>
+{% endblock %}

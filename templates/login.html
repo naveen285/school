@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+
+            <!-- Login Card -->
+            <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+
+                <!-- Header -->
+                <div class="text-center p-4" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff;">
+                    <i class="bi bi-mortarboard-fill" style="font-size: 3rem;"></i>
+                    <h3 class="mt-2 mb-0">Welcome Back!</h3>
+                    <p class="mb-0 small">Login to access your portal</p>
+                </div>
+
+                <!-- Role Selection -->
+                <div class="p-4">
+                    <p class="text-center text-muted mb-3"><strong>Select Your Role</strong></p>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Parent -->
+                        <div class="col-4">
+                            <button type="button" class="role-btn w-100" id="btnParent" onclick="selectRole('parent')">
+                                <i class="bi bi-people-fill fs-2"></i>
+                                <div class="mt-2 fw-bold">Parent</div>
+                            </button>
+                        </div>
+
+                        <!-- Teacher -->
+                        <div class="col-4">
+                            <button type="button" class="role-btn w-100" id="btnTeacher" onclick="selectRole('teacher')">
+                                <i class="bi bi-person-video3 fs-2"></i>
+                                <div class="mt-2 fw-bold">Teacher</div>
+                            </button>
+                        </div>
+
+                        <!-- Admin -->
+                        <div class="col-4">
+                            <button type="button" class="role-btn w-100" id="btnAdmin" onclick="selectRole('admin')">
+                                <i class="bi bi-shield-lock-fill fs-2"></i>
+                                <div class="mt-2 fw-bold">Admin</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Selected Role Indicator -->
+                    <div id="selectedRoleBox" class="alert alert-info text-center mb-3" style="display: none;">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Selected: <strong id="selectedRoleText">-</strong>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form method="post" id="loginForm">
+                        {% csrf_token %}
+
+                        <!-- Hidden Role Field -->
+                        <input type="hidden" name="role" id="roleInput" value="">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg" id="loginBtn" disabled>
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </button>
+                    </form>
+
+                    <p class="text-center mt-3 mb-0 small text-muted">
+                        Forgot password? Contact school admin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.role-btn {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 10px;
+    color: #64748b;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.role-btn:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    color: #1e3a8a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+}
+
+.role-btn.active {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    border-color: #1e3a8a;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(30, 58, 138, 0.4);
+    transform: translateY(-3px) scale(1.05);
+}
+
+.role-btn.active:hover {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: #fff;
+}
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function selectRole(role) {
+    // Remove active from all buttons
+    document.querySelectorAll('.role-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+
+    // Add active to clicked button
+    var btnId = 'btn' + role.charAt(0).toUpperCase() + role.slice(1);
+    var btn = document.getElementById(btnId);
+    if (btn) btn.classList.add('active');
+
+    // Set hidden input
+    document.getElementById('roleInput').value = role;
+
+    // Show selected role
+    var roleNames = {
+        'parent': 'Parent / Student',
+        'teacher': 'Teacher / Principal',
+        'admin': 'Admin / Accountant / Receptionist'
+    };
+    document.getElementById('selectedRoleText').textContent = roleNames[role];
+    document.getElementById('selectedRoleBox').style.display = 'block';
+
+    // Enable login button
+    document.getElementById('loginBtn').disabled = false;
+}
+
+// Form submit — role required check
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    var role = document.getElementById('roleInput').value;
+    if (!role) {
+        e.preventDefault();
+        alert('Please select your role first!');
+    }
+});
+</script>
+{% endblock %}

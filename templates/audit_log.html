@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4"><h2>🔒 Audit Log</h2>
+    <table class="table table-sm">
+        <thead class="table-dark"><tr><th>Time</th><th>User</th><th>Action</th><th>Model</th><th>Description</th><th>IP</th></tr></thead>
+        <tbody>{% for l in logs %}
+        <tr><td>{{ l.timestamp|date:"d-m-Y H:i" }}</td><td>{{ l.user }}</td>
+            <td><span class="badge bg-info">{{ l.action }}</span></td>
+            <td>{{ l.model_name }}</td><td>{{ l.description|truncatewords:10 }}</td><td>{{ l.ip_address }}</td></tr>
+        {% endfor %}</tbody>
+    </table>
+</div>
+{% endblock %}

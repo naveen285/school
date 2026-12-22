@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4"><h2>📱 WhatsApp Chatbot Log</h2>
+    <table class="table table-sm">
+        <thead class="table-dark"><tr><th>Time</th><th>Phone</th><th>Direction</th><th>Message</th></tr></thead>
+        <tbody>{% for l in logs %}
+        <tr><td>{{ l.timestamp|date:"d-m-Y H:i" }}</td><td>{{ l.phone }}</td>
+            <td><span class="badge bg-info">{{ l.direction }}</span></td>
+            <td>{{ l.message|truncatewords:20 }}</td></tr>
+        {% endfor %}</tbody>
+    </table>
+</div>
+{% endblock %}

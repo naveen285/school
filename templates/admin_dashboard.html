@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Admin Dashboard</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="card bg-primary text-white p-3"><h6>Total Students</h6><h2>{{ total_students }}</h2></div></div>
+        <div class="col-md-3"><div class="card bg-success text-white p-3"><h6>Total Teachers</h6><h2>{{ total_teachers }}</h2></div></div>
+        <div class="col-md-3"><div class="card bg-info text-white p-3"><h6>Total Classes</h6><h2>{{ total_classes }}</h2></div></div>
+        <div class="col-md-3"><div class="card bg-warning text-white p-3"><h6>Today Present</h6><h2>{{ today_present }}</h2></div></div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="card bg-danger text-white p-3"><h6>Today Absent</h6><h2>{{ today_absent }}</h2></div></div>
+        <div class="col-md-4"><div class="card bg-dark text-white p-3"><h6>This Month Fees</h6><h2>₹{{ fee_collection }}</h2></div></div>
+        <div class="col-md-4"><div class="card bg-secondary text-white p-3"><h6>Pending Admissions</h6><h2>{{ pending_admissions }}</h2></div></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6"><div class="card p-3"><h5>Quick Actions</h5>
+            <a href="{% url 'student_add' %}" class="btn btn-primary mb-2">➕ Add Student</a>
+            <a href="{% url 'student_list' %}" class="btn btn-info mb-2">📋 Student List</a>
+            <a href="{% url 'notice_add' %}" class="btn btn-warning mb-2">📢 Add Notice</a>
+            <a href="{% url 'attendance_mark' %}" class="btn btn-outline-primary mb-2">📅 Attendance</a>
+            <a href="{% url 'fees_collect' %}" class="btn btn-outline-success mb-2">💰 Collect Fee</a>
+            <a href="{% url 'fees_list' %}" class="btn btn-outline-secondary mb-2">📋 Fee List</a>
+            <a href="{% url 'exam_list' %}" class="btn btn-outline-warning mb-2">📝 Exams</a>
+            <a href="{% url 'dashboard_charts' %}" class="btn btn-outline-dark mb-2">📊 Analytics</a>
+            <a href="{% url 'timetable_view' %}" class="btn btn-outline-primary mb-2">📅 Timetable</a>
+            <a href="{% url 'holiday_calendar' %}" class="btn btn-outline-info mb-2">📅 Holidays</a>
+            <a href="{% url 'export_students' %}?format=excel" class="btn btn-outline-dark mb-2">📥 Export Excel</a>
+            <a href="{% url 'export_students' %}?format=pdf" class="btn btn-outline-danger mb-2">📥 Export PDF</a>
+            <a href="{% url 'transport_list' %}" class="btn btn-outline-primary mb-2">🚌 Transport</a>
+            <a href="{% url 'library_list' %}" class="btn btn-outline-success mb-2">📚 Library</a>
+            <a href="{% url 'audit_log' %}" class="btn btn-outline-dark mb-2">🔒 Audit Log</a>
+            <a href="{% url 'online_payment_list' %}" class="btn btn-outline-success mb-2">💳 Online Payments</a>
+            <a href="{% url 'chatbot_log' %}" class="btn btn-outline-info mb-2">📱 Chatbot Log</a>
+            <a href="{% url 'fee_reminder_log' %}" class="btn btn-outline-warning mb-2">🎫 Fee Reminders</a>
+            <a href="/django-admin/" class="btn btn-dark mb-2">⚙️ Django Admin</a>
+            <a href="{% url 'parent_accounts_list' %}" class="btn btn-outline-success mb-2">
+    👨‍👩‍👧 Parent Accounts
+</a>
+        </div></div>
+        <div class="col-md-6"><div class="card p-3"><h5>Recent Notices</h5>
+            {% for n in recent_notices %}
+            <p class="mb-2"><span class="badge bg-primary">{{ n.notice_type }}</span> {{ n.title }}</p>
+            {% empty %}<p>No notices.</p>{% endfor %}
+        </div></div>
+    </div>
+</div>
+{% endblock %}

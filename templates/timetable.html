@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>📅 Timetable</h2>
+        <div><a href="{% url 'period_add' %}" class="btn btn-info btn-sm">➕ Add Period</a>
+             <a href="{% url 'timetable_add' %}" class="btn btn-primary btn-sm">➕ Add Entry</a></div>
+    </div>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3"><select name="class" class="form-select" onchange="this.form.submit()">
+            <option value="">-- Select Class --</option>
+            {% for c in classes %}<option value="{{ c.id }}" {% if c.id|stringformat:"s" == selected_class %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select></div>
+        <div class="col-md-3"><select name="section" class="form-select" onchange="this.form.submit()">
+            <option value="">-- All Sections --</option>
+            {% for s in sections %}<option value="{{ s.id }}" {% if s.id|stringformat:"s" == selected_section %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+        </select></div>
+        {% if selected_class %}<div class="col-md-2">
+            <a href="{% url 'timetable_pdf' selected_class %}" class="btn btn-danger">📥 PDF</a></div>{% endif %}
+    </form>
+    {% if selected_class and periods %}
+    <div class="table-responsive"><table class="table table-bordered text-center">
+        <thead class="table-dark"><tr><th>Day</th>
+            {% for p in periods %}<th>{{ p.name }}<br><small>{{ p.start_time|time:"H:i" }}-{{ p.end_time|time:"H:i" }}</small></th>{% endfor %}
+        </tr></thead>
+        <tbody>{% for day_code, day_name in day_names %}
+        <tr><th class="table-light">{{ day_name }}</th>
+            {% for p in periods %}
+                {% if p.is_break %}<td class="bg-warning">BREAK</td>
+                {% else %}<td>
+                    {% for k, entry in grid.items %}
+                        {% if k.0 == day_code and k.1 == p.id %}
+                            <strong>{{ entry.subject }}</strong><br><small>{{ entry.teacher.full_name|default:"" }}</small>
+                            <a href="{% url 'timetable_delete' entry.id %}" class="text-danger small">✕</a>
+                        {% endif %}
+                    {% endfor %}
+                </td>{% endif %}
+            {% endfor %}
+        </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="text-muted">Select a class to view timetable.</p>{% endif %}
+</div>
+{% endblock %}

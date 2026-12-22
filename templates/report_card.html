@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2>📄 Report Card — {{ student.full_name }}</h2>
+    <p><strong>Exam:</strong> {{ exam.name }} | <strong>Class:</strong> {{ student.class_room }}</p>
+    <table class="table table-bordered">
+        <thead class="table-dark"><tr><th>Subject</th><th>Max</th><th>Obtained</th><th>Grade</th></tr></thead>
+        <tbody>{% for m in marks %}<tr><td>{{ m.subject }}</td><td>{{ m.max_marks }}</td><td>{{ m.obtained_marks }}</td><td>{{ m.grade }}</td></tr>{% endfor %}
+        <tr class="table-primary fw-bold"><td>Total</td><td>{{ total_max }}</td><td>{{ total_obt }}</td><td>{{ percentage }}%</td></tr>
+        </tbody>
+    </table>
+    <h4>Result: <span class="badge bg-success">{{ result }}</span></h4>
+    <a href="{% url 'report_card_pdf' exam.id student.id %}" class="btn btn-danger">📥 Download PDF</a>
+</div>
+{% endblock %}

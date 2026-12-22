@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4"><h2>💳 Online Fee Payment</h2>
+    <div class="card p-4 mx-auto" style="max-width:500px;">
+        <h5>{{ student.full_name }}</h5>
+        <p><strong>ID:</strong> {{ student.student_id }} | <strong>Class:</strong> {{ student.class_room }}</p>
+        <hr><h4>Amount: ₹{{ amount }}</h4>
+        <p class="text-muted">Fee Type: {{ payment.fee_type }}</p>
+        <button id="pay-btn" class="btn btn-primary btn-lg w-100 mt-3">Pay with Razorpay</button>
+    </div>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('pay-btn').onclick = function(e) {
+    e.preventDefault();
+    var options = {
+        "key": "{{ razorpay_key }}", "amount": "{{ order.amount }}",
+        "currency": "{{ order.currency }}", "name": "{{ school.name }}",
+        "description": "Fee Payment", "order_id": "{{ order.id }}",
+        "handler": function (response) {
+            var form = document.createElement('form');
+            form.method = 'POST';
+            form.action = "{% url 'payment_success' %}";
+            form.innerHTML = `
+                <input type="hidden" name="razorpay_payment_id" value="${response.razorpay_payment_id}">
+                <input type="hidden" name="razorpay_order_id" value="${response.razorpay_order_id}">
+                <input type="hidden" name="razorpay_signature" value="${response.razorpay_signature}">
+                <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+            `;
+            document.body.appendChild(form);
+            form.submit();
+        },
+        "prefill": {"name": "{{ student.father_name }}", "contact": "{{ student.parent_mobile }}"},
+        "theme": {"color": "#1e3a8a"}
+    };
+    var rzp = new Razorpay(options);
+    rzp.open();
+};
+</script>
+{% endblock %}

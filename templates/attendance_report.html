@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2>📊 Attendance Report</h2>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4"><select name="class" class="form-select">
+            <option value="">-- Select Class --</option>
+            {% for c in classes %}<option value="{{ c.id }}" {% if c.id|stringformat:"s" == selected_class %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select></div>
+        <div class="col-md-4"><input type="month" name="month" value="{{ month }}" class="form-control"></div>
+        <div class="col-md-2"><button class="btn btn-primary">Filter</button></div>
+    </form>
+    {% if data %}
+    <table class="table table-striped">
+        <thead class="table-dark"><tr><th>Student</th><th>Total</th><th>Present</th><th>Absent</th><th>Leave</th><th>%</th><th>PDF</th></tr></thead>
+        <tbody>{% for d in data %}
+        <tr><td>{{ d.student.full_name }}</td><td>{{ d.total }}</td><td>{{ d.present }}</td>
+            <td>{{ d.absent }}</td><td>{{ d.leave }}</td>
+            <td><span class="badge bg-success">{{ d.pct }}%</span></td>
+            <td><a href="{% url 'attendance_report_pdf' d.student.id %}" class="btn btn-sm btn-danger">PDF</a></td></tr>
+        {% endfor %}</tbody>
+    </table>
+    {% endif %}
+</div>
+{% endblock %}

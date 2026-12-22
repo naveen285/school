@@ -5,13 +5,16 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Security
+# ==========================================
+# SECURITY SETTINGS
+# ==========================================
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-development-key-only'
 )
 
-DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -22,6 +25,14 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# Render hostname support
+RENDER_EXTERNAL_HOSTNAME = os.environ.get(
+    'RENDER_EXTERNAL_HOSTNAME'
+)
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
@@ -30,7 +41,15 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
-# Applications
+if RENDER_EXTERNAL_HOSTNAME:
+    RENDER_ORIGIN = f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    if RENDER_ORIGIN not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(RENDER_ORIGIN)
+
+# ==========================================
+# APPLICATIONS
+# ==========================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -43,7 +62,10 @@ INSTALLED_APPS = [
     'website',
 ]
 
-# Middleware
+# ==========================================
+# MIDDLEWARE
+# ==========================================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -57,6 +79,10 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'school_website.urls'
+
+# ==========================================
+# TEMPLATES
+# ==========================================
 
 TEMPLATES = [
     {
@@ -77,7 +103,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'school_website.wsgi.application'
 
-# Database
+# ==========================================
+# DATABASE
+# ==========================================
+
 DATABASE_URL = os.environ.get('DATABASE_URL')
 
 if DATABASE_URL:
@@ -96,16 +125,25 @@ else:
         }
     }
 
-# Custom User Model
+# ==========================================
+# CUSTOM USER MODEL
+# ==========================================
+
 AUTH_USER_MODEL = 'website.User'
 
-# Language and Time
+# ==========================================
+# LANGUAGE AND TIME
+# ==========================================
+
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Asia/Kolkata'
 USE_I18N = True
 USE_TZ = True
 
-# Static Files
+# ==========================================
+# STATIC FILES
+# ==========================================
+
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
@@ -119,18 +157,27 @@ STORAGES = {
     },
 }
 
-# Media Files
+# ==========================================
+# MEDIA FILES
+# ==========================================
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Login
+# ==========================================
+# LOGIN SETTINGS
+# ==========================================
+
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/admin-panel/'
 LOGOUT_REDIRECT_URL = '/'
 
-# Authentication
+# ==========================================
+# AUTHENTICATION AND DJANGO AXES
+# ==========================================
+
 AUTHENTICATION_BACKENDS = [
     'axes.backends.AxesStandaloneBackend',
     'django.contrib.auth.backends.ModelBackend',
@@ -141,21 +188,33 @@ AXES_COOLOFF_TIME = 1
 AXES_LOCK_OUT_AT_FAILURE = True
 AXES_RESET_ON_SUCCESS = True
 
-# Email
+# ==========================================
+# EMAIL
+# ==========================================
+
 EMAIL_BACKEND = os.environ.get(
     'EMAIL_BACKEND',
     'django.core.mail.backends.console.EmailBackend'
 )
+
 DEFAULT_FROM_EMAIL = os.environ.get(
     'DEFAULT_FROM_EMAIL',
     'school@example.com'
 )
 
+# ==========================================
 # SMS
-SMS_API_KEY = os.environ.get('SMS_API_KEY', '')
-SMS_ENABLED = os.environ.get('SMS_ENABLED', 'False').lower() == 'true'
+# ==========================================
 
-# WhatsApp
+SMS_API_KEY = os.environ.get('SMS_API_KEY', '')
+SMS_ENABLED = os.environ.get(
+    'SMS_ENABLED', 'False'
+).lower() == 'true'
+
+# ==========================================
+# WHATSAPP
+# ==========================================
+
 WHATSAPP_ENABLED = os.environ.get(
     'WHATSAPP_ENABLED', 'False'
 ).lower() == 'true'
@@ -163,42 +222,69 @@ WHATSAPP_ENABLED = os.environ.get(
 WHATSAPP_PHONE_NUMBER_ID = os.environ.get(
     'WHATSAPP_PHONE_NUMBER_ID', ''
 )
+
 WHATSAPP_ACCESS_TOKEN = os.environ.get(
     'WHATSAPP_ACCESS_TOKEN', ''
 )
+
 WHATSAPP_API_VERSION = os.environ.get(
     'WHATSAPP_API_VERSION', 'v22.0'
 )
+
 WHATSAPP_VERIFY_TOKEN = os.environ.get(
     'WHATSAPP_VERIFY_TOKEN', ''
 )
+
 WHATSAPP_APP_SECRET = os.environ.get(
     'WHATSAPP_APP_SECRET', ''
 )
 
-# Razorpay
+# ==========================================
+# RAZORPAY
+# ==========================================
+
 RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
 RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
 RAZORPAY_CURRENCY = os.environ.get('RAZORPAY_CURRENCY', 'INR')
 
-# Celery
+# ==========================================
+# CELERY
+# ==========================================
+
 CELERY_BROKER_URL = os.environ.get(
     'CELERY_BROKER_URL',
     'redis://localhost:6379/0'
 )
+
 CELERY_RESULT_BACKEND = os.environ.get(
     'CELERY_RESULT_BACKEND',
     'redis://localhost:6379/0'
 )
+
 CELERY_TIMEZONE = 'Asia/Kolkata'
+
 CELERY_BEAT_SCHEDULER = (
     'django_celery_beat.schedulers:DatabaseScheduler'
 )
 
-# Production Security
+# PRODUCTION SECURITY
+
 if not DEBUG:
+
     SECURE_SSL_REDIRECT = True
+
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https'
+    )
+
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
     SECURE_CONTENT_TYPE_NOSNIFF = True
+
     X_FRAME_OPTIONS = 'DENY'
+
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False

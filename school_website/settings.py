@@ -14,7 +14,9 @@ SECRET_KEY = os.environ.get(
     'django-development-key-only'
 )
 
-DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+# Local development: True
+# Render production: DEBUG=False environment variable
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -25,7 +27,6 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-# Render hostname support
 RENDER_EXTERNAL_HOSTNAME = os.environ.get(
     'RENDER_EXTERNAL_HOSTNAME'
 )
@@ -267,7 +268,9 @@ CELERY_BEAT_SCHEDULER = (
     'django_celery_beat.schedulers:DatabaseScheduler'
 )
 
+# ==========================================
 # PRODUCTION SECURITY
+# ==========================================
 
 if not DEBUG:
 
@@ -288,3 +291,7 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = 3600
     SECURE_HSTS_INCLUDE_SUBDOMAINS = False
     SECURE_HSTS_PRELOAD = False
+else:
+    SECURE_SSL_REDIRECT = False
+    SESSION_COOKIE_SECURE = False
+    CSRF_COOKIE_SECURE = False

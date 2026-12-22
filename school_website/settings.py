@@ -1,12 +1,36 @@
+
 from pathlib import Path
 import os
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-change-this-in-production-xyz123'
-DEBUG = True
-ALLOWED_HOSTS = ['*']
+# Security
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-development-key-only'
+)
 
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        'ALLOWED_HOSTS',
+        '127.0.0.1,localhost'
+    ).split(',')
+    if host.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        'CSRF_TRUSTED_ORIGINS', ''
+    ).split(',')
+    if origin.strip()
+]
+
+# Applications
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -19,8 +43,10 @@ INSTALLED_APPS = [
     'website',
 ]
 
+# Middleware
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -51,33 +77,60 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'school_website.wsgi.application'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+# Database
+DATABASE_URL = os.environ.get('DATABASE_URL')
 
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=not DEBUG
+        )
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+
+# Custom User Model
 AUTH_USER_MODEL = 'website.User'
 
+# Language and Time
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Asia/Kolkata'
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = 'static/'
+# Static Files
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
+# Media Files
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Login
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/admin-panel/'
 LOGOUT_REDIRECT_URL = '/'
 
+# Authentication
 AUTHENTICATION_BACKENDS = [
     'axes.backends.AxesStandaloneBackend',
     'django.contrib.auth.backends.ModelBackend',
@@ -89,28 +142,63 @@ AXES_LOCK_OUT_AT_FAILURE = True
 AXES_RESET_ON_SUCCESS = True
 
 # Email
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-DEFAULT_FROM_EMAIL = 'school@example.com'
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND',
+    'django.core.mail.backends.console.EmailBackend'
+)
+DEFAULT_FROM_EMAIL = os.environ.get(
+    'DEFAULT_FROM_EMAIL',
+    'school@example.com'
+)
 
 # SMS
-SMS_API_KEY = 'your-fast2sms-api-key'
-SMS_ENABLED = False
+SMS_API_KEY = os.environ.get('SMS_API_KEY', '')
+SMS_ENABLED = os.environ.get('SMS_ENABLED', 'False').lower() == 'true'
 
 # WhatsApp
-WHATSAPP_ENABLED = False
-WHATSAPP_PHONE_NUMBER_ID = 'your-phone-number-id'
-WHATSAPP_ACCESS_TOKEN = 'your-token'
-WHATSAPP_API_VERSION = 'v22.0'
-WHATSAPP_VERIFY_TOKEN = 'school_verify_token_123'
-WHATSAPP_APP_SECRET = 'your-app-secret'
+WHATSAPP_ENABLED = os.environ.get(
+    'WHATSAPP_ENABLED', 'False'
+).lower() == 'true'
+
+WHATSAPP_PHONE_NUMBER_ID = os.environ.get(
+    'WHATSAPP_PHONE_NUMBER_ID', ''
+)
+WHATSAPP_ACCESS_TOKEN = os.environ.get(
+    'WHATSAPP_ACCESS_TOKEN', ''
+)
+WHATSAPP_API_VERSION = os.environ.get(
+    'WHATSAPP_API_VERSION', 'v22.0'
+)
+WHATSAPP_VERIFY_TOKEN = os.environ.get(
+    'WHATSAPP_VERIFY_TOKEN', ''
+)
+WHATSAPP_APP_SECRET = os.environ.get(
+    'WHATSAPP_APP_SECRET', ''
+)
 
 # Razorpay
-RAZORPAY_KEY_ID = 'rzp_test_xxxxxxxxxxxx'
-RAZORPAY_KEY_SECRET = 'your-razorpay-secret'
-RAZORPAY_CURRENCY = 'INR'
+RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
+RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
+RAZORPAY_CURRENCY = os.environ.get('RAZORPAY_CURRENCY', 'INR')
 
 # Celery
-CELERY_BROKER_URL = 'redis://localhost:6379/0'
-CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+CELERY_BROKER_URL = os.environ.get(
+    'CELERY_BROKER_URL',
+    'redis://localhost:6379/0'
+)
+CELERY_RESULT_BACKEND = os.environ.get(
+    'CELERY_RESULT_BACKEND',
+    'redis://localhost:6379/0'
+)
 CELERY_TIMEZONE = 'Asia/Kolkata'
-CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
+CELERY_BEAT_SCHEDULER = (
+    'django_celery_beat.schedulers:DatabaseScheduler'
+)
+
+# Production Security
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = 'DENY'
